@@ -104,7 +104,7 @@ export interface NewsSection {
 
 export interface MDASummary {
     filing_date: string;
-    preview: string;
+    summary: string;
     full_text: string;
 }
 

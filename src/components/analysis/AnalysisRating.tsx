@@ -1,5 +1,4 @@
 import { NewFinanceData } from "@/types";
-import ConsensusTarget from "./ConsensusTarget";
 
 export default function AnalysisRating({ className, data, isLoading }: { className: string, data: NewFinanceData, isLoading: boolean }) {
 
@@ -25,16 +24,12 @@ export default function AnalysisRating({ className, data, isLoading }: { classNa
                         <div className="h-full bg-[#f59e5b]" style={{ width: `${holdPercent}%` }}></div>
                         <div className="h-full bg-[#ef4444]" style={{ width: `${sellPercent}%` }}></div>
                     </div>
-                    <div className="flex justify-between items-center font-[800] mb-[36px]">
+                    <div className="flex justify-between items-center font-[800]">
                         <span className="text-[#22c55e] text-[12px]">매수 {data.analist_rating.buy} ({buyPercent.toFixed(1)}%)</span>
                         <span className="text-[#f59e5b] text-[12px]">홀드 {data.analist_rating.hold} ({holdPercent.toFixed(1)}%)</span>
                         <span className="text-[#ef4444] text-[12px]">매도 {data.analist_rating.sell} ({sellPercent.toFixed(1)}%)</span>
                     </div>
                 </>
-            )}
-
-            {data.consensus_target && (
-                <ConsensusTarget data={data.consensus_target} isLoading={isLoading} />
             )}
         </div>
     );

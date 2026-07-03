@@ -1,6 +1,7 @@
 import { NewFinanceData } from "@/types";
 import StockGridBox from "../card/StockGridBox";
 import AnalysisRating from "../analysis/AnalysisRating";
+import AnalysisConsensusTarget from "../analysis/AnalysisConsensusTarget";
 import EarningEPS from "../card/EarningEPS";
 import FinancialSnapshotSection from "../card/FinancialSnapshotSection";
 import NewsSection from "../card/NewsSection";
@@ -15,6 +16,9 @@ export default function MainContents({ newFinanceData, isLoading }: { newFinance
 
       {/* Analysis Rating - Full width on mobile, 1 col on md, 1 col on lg */}
       <AnalysisRating data={newFinanceData} className={'col-span-1 md:col-span-1 lg:col-span-1'} isLoading={isLoading} />
+
+      {/* Consensus Target - Full width on mobile, 1 col on md, 1 col on lg */}
+      <AnalysisConsensusTarget data={newFinanceData} className={'col-span-1 md:col-span-1 lg:col-span-1'} isLoading={isLoading} />
 
       {/* Earning EPS - Full width on mobile, 1 col on md, 1 col on lg */}
       <EarningEPS data={newFinanceData} className={'col-span-1 md:col-span-1 lg:col-span-1'} isLoading={isLoading} />

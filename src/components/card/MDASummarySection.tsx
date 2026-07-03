@@ -16,7 +16,9 @@ export default function MDASummarySection({
   className,
   isLoading,
 }: MDASummarySectionProps) {
-  if (isLoading || !data.mda_summary || !data.mda_summary.preview) {
+  const hasData = data.mda_summary?.summary && data.mda_summary?.filing_date;
+
+  if (isLoading || !hasData) {
     return (
       <div
         className={`${className} bg-[#0d1f34] border border-[#111f3d] rounded-[12px] p-[20px] flex flex-col overflow-hidden`}
@@ -54,7 +56,7 @@ export default function MDASummarySection({
 
       <div className="flex-1 overflow-y-auto pr-[8px]">
         <p className="text-[#5a7a9a] text-[13px] leading-[1.6] whitespace-pre-wrap">
-          {data.mda_summary.preview}
+          {data.mda_summary.summary}
         </p>
       </div>
     </div>
